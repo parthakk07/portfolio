@@ -5,6 +5,7 @@ import {
   Twitter,
   Linkedin,
   Mail,
+  FileText,
   Link2,
   Moon,
   Sun,
@@ -540,6 +541,12 @@ export default function App() {
             >
               <Mail size={14} /> mail
             </button>
+
+            <span
+              className={`flex items-center gap-2 ${isDarkMode ? "text-neutral-300" : "text-gray-700"}`}
+            >
+              <FileText size={14} /> resume
+            </span>
           </div>
 
           <div className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-950 dark:border-neutral-950/20 pt-8 text-neutral-600 text-xs font-mono">
