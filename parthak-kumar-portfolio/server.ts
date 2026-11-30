@@ -5,9 +5,24 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+const CANONICAL = "https://portfolio-parthak.vercel.app";
+
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
+
+  // Render keeps serving this app. Send people and crawlers to the Vercel URL
+  // so Google has one address. Skip the redirect for a bare health check that
+  // sends no Accept: text/html, so a platform probe can still get 200.
+  app.use((req, res, next) => {
+    const host = req.headers.host || "";
+    const accept = String(req.headers.accept || "");
+    if (host.includes("onrender.com") && accept.includes("text/html")) {
+      const target = CANONICAL + (req.originalUrl === "/" ? "/" : req.originalUrl);
+      return res.redirect(301, target);
+    }
+    next();
+  });
 
   // Vite development server middleware setup
   if (process.env.NODE_ENV !== "production") {

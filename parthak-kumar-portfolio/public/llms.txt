@@ -1,0 +1,19 @@
+# Parthak Kumar
+
+> Parthak Kumar is a BTech student in Computer Science and Engineering (AI) at Maharaja Agrasen Institute of Technology (2025–2029). This site is his portfolio.
+
+- Portfolio: https://portfolio-parthak.vercel.app/
+- GitHub: https://github.com/parthakk07
+- LinkedIn: https://www.linkedin.com/in/parthak-kumar/
+- X: https://x.com/Parthak32315
+- Email: parthak516@gmail.com
+
+## Projects
+
+- Delhi Next-Day AQI: next-day PM2.5 class from Delhi air and weather. https://github.com/parthakk07/delhi-aqi-classifier
+- Employee Churn Prediction: flags employees likely to leave from HR features. https://github.com/parthakk07/employee-churn-prediction
+- YouTube Summarizer: transcript plus a Gemini summary from a YouTube URL. https://github.com/parthakk07/YouTube-Video-Summarizer
+
+## Stack
+
+Python, C, C++, HTML, CSS, pandas, NumPy, matplotlib, seaborn, scikit-learn, Git, GitHub, MySQL, Linux.

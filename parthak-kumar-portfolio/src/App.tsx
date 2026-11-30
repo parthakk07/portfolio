@@ -134,7 +134,7 @@ export default function App() {
     setParthakClicks(next);
     if (next >= 3) {
       setParthakClicks(0);
-      window.open("https://portfolio-nenj.onrender.com/", "_blank");
+      window.open("https://portfolio-parthak.vercel.app/", "_blank");
     }
   };
 
@@ -297,6 +297,16 @@ export default function App() {
               </a>
             </motion.div>
           </div>
+
+          <p className={`font-serif text-sm sm:text-base leading-snug ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>
+            Parthak Kumar is a BTech student in Computer Science and Engineering (AI) at Maharaja Agrasen Institute of Technology, 2025–2029. This page is his portfolio.{" "}
+            <a href="https://github.com/parthakk07" rel="me noopener noreferrer" target="_blank" className="underline underline-offset-2 hover:text-emerald-500">GitHub</a>
+            {", "}
+            <a href="https://www.linkedin.com/in/parthak-kumar/" rel="me noopener noreferrer" target="_blank" className="underline underline-offset-2 hover:text-emerald-500">LinkedIn</a>
+            {", and "}
+            <a href="https://x.com/Parthak32315" rel="me noopener noreferrer" target="_blank" className="underline underline-offset-2 hover:text-emerald-500">X</a>
+            .
+          </p>
 
           <motion.p 
             className={`mt-2 font-serif text-md md:text-lg leading-snug ${isDarkMode ? "text-neutral-300" : "text-gray-700"}`}
