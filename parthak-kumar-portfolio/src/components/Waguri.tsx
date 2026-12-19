@@ -62,7 +62,8 @@ export default function Waguri() {
     const pet = ref.current!;
     const enabled = matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");
     let x = 0, y = 0, targetX = 0, targetY = 0;
-    let frame = 0, last = 0, lastFlash = -Infinity;
+    let frame = 0, last = 0;
+    let catchingUp = false;
     let active = false;
 
     function move(now: number) {
@@ -70,23 +71,23 @@ export default function Waguri() {
       last = now;
       const dx = targetX - x, dy = targetY - y;
       const distance = Math.hypot(dx, dy);
-      if (!active || (distance > FOLLOW_RADIUS && now - lastFlash > 380)) {
+      if (!active) {
         active = true;
-        lastFlash = now;
         x = targetX;
         y = targetY;
         pet.hidden = false;
-        pet.animate([
-          { opacity: 0, scale: "0.4" },
-          { opacity: 1, scale: "1.15", offset: 0.55 },
-          { opacity: 1, scale: "1" },
-        ], { duration: 260, easing: "ease-out" });
-        pet.querySelector("svg")!.animate(
-          [{ filter: "brightness(2.2)" }, { filter: "brightness(1)" }],
-          { duration: 260 }
-        );
-      } else if (distance <= FOLLOW_RADIUS) {
-        const ease = 1 - Math.exp(-1.6 * dt);
+      } else {
+        // A long sweep gives a soft glint, but always travels through the gap.
+        if (!catchingUp && distance > FOLLOW_RADIUS) {
+          catchingUp = true;
+          pet.animate(
+            [{ filter: "brightness(1)" }, { filter: "brightness(1.65)" }, { filter: "brightness(1)" }],
+            { duration: 350 }
+          );
+        }
+        if (distance < FOLLOW_RADIUS / 2) catchingUp = false;
+        const rate = 1.65 + 2.5 * Math.min(1, Math.max(0, distance / FOLLOW_RADIUS - 1));
+        const ease = Math.min(1 - Math.exp(-rate * dt), 1400 * dt / Math.max(1, distance));
         x += dx * ease;
         y += dy * ease;
       }
@@ -110,6 +111,7 @@ export default function Waguri() {
       cancelAnimationFrame(frame);
       frame = 0;
       active = false;
+      catchingUp = false;
       pet.hidden = true;
     }
 

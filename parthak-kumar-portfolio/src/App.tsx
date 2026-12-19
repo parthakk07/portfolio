@@ -135,10 +135,10 @@ export default function App() {
           id="nav-container"
           className={`mx-auto flex items-center justify-between will-change-[height,margin,border-radius,background-color] transition-[height,margin,padding,border-radius,background-color,box-shadow,max-width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             navCompact
-              ? `max-w-4xl w-[calc(100%-2rem)] sm:w-full mt-3 mb-2 h-12 rounded-full px-3 sm:px-5 backdrop-blur-xl ${
-                  isDarkMode ? "bg-black/80" : "bg-white/85"
+              ? `max-w-4xl w-[calc(100%-2rem)] sm:w-full mt-3 mb-2 h-12 rounded-full px-5 backdrop-blur-xl ${
+                  isDarkMode ? "bg-black/45" : "bg-white/50"
                 }`
-              : "max-w-4xl px-5 sm:px-6 h-16 sm:h-20 rounded-none bg-transparent"
+              : "max-w-4xl px-4 sm:px-6 h-20 rounded-none bg-transparent"
           }`}
         >
           <div className="relative flex items-center">
@@ -147,14 +147,14 @@ export default function App() {
               className={`font-serif cursor-pointer transition-all duration-500 ease-out ${
                 navCompact
                   ? "text-base sm:text-lg font-normal tracking-tight hover:opacity-80"
-                  : "text-lg sm:text-2xl font-normal tracking-normal uppercase hover:opacity-80"
+                  : "text-base sm:text-xl font-normal tracking-normal uppercase hover:opacity-80 translate-y-[5px]"
               }`}
             >
               PARTHAK
             </button>
           </div>
 
-          <nav className={`flex items-center font-serif text-[15px] sm:text-lg tracking-normal lowercase ${navCompact ? "gap-2 sm:gap-4 md:gap-5" : "gap-3 sm:gap-5 md:gap-7"}`}>
+          <nav className={`flex items-center font-serif text-xs sm:text-sm tracking-normal lowercase ${navCompact ? "gap-2 sm:gap-4 md:gap-5" : "gap-3 sm:gap-5 md:gap-6 translate-y-[5px]"}`}>
             {(["home", "skills", "projects", "contact"] as const).map((id) => (
               <button
                 key={id}
@@ -165,7 +165,7 @@ export default function App() {
                     : "hover:opacity-70"
                 }`}
               >
-                {id === "contact" ? "connect" : id}
+                {id === "contact" ? "connect" : id === "home" ? "Home" : id}
               </button>
             ))}
             <button
@@ -182,19 +182,19 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <div className="h-16 sm:h-20" aria-hidden />
+      <div className="h-20" aria-hidden />
 
       {/* MAIN CONTAINER */}
-      <main className="max-w-4xl mx-auto px-5 sm:px-6 pt-4 sm:pt-6 pb-6">
+      <main className="max-w-4xl mx-auto px-6 py-10">
         
         {/* BANNER SECTION */}
-        <section id="hero-banner" className="relative w-full aspect-[21/9] md:aspect-[16/6]">
+        <section id="hero-banner" className="relative w-full rounded-2xl overflow-visible aspect-[21/9] md:aspect-[16/6] bg-black shadow-2xl">
           <AsciiHands />
-          <div className="absolute -bottom-12 sm:-bottom-14 left-3 sm:left-5">
+          <div className="absolute -bottom-16 left-2 md:left-4">
             <button
               type="button"
               onClick={cycleHeaderFace}
-              className={`size-24 sm:size-32 rounded-full overflow-hidden p-1 shadow-md transition-colors duration-300 cursor-pointer ${isDarkMode ? "bg-black" : "bg-gray-50"}`}
+              className={`w-32 h-32 md:w-36 md:h-36 rounded-full overflow-hidden p-1 shadow-xl transition-colors duration-300 cursor-pointer ${isDarkMode ? "bg-black" : "bg-gray-50"}`}
               title="click to swap the photo"
             >
               <img
@@ -207,10 +207,10 @@ export default function App() {
         </section>
 
         {/* PROFILE INTRO SECTION */}
-        <section className="relative mt-16 sm:mt-20">
+        <section className="mt-20 pt-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
             <motion.h1 
-              className="font-serif text-[40px] sm:text-[52px] tracking-tight font-normal leading-none"
+              className="font-serif text-3xl md:text-4xl lg:text-5xl tracking-tight font-normal leading-none text-white dark:text-white"
               style={{ color: isDarkMode ? "#ffffff" : "#111827" }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -221,26 +221,26 @@ export default function App() {
             
             {/* Social Icons in line with name */}
             <motion.div 
-              className={`profile-links max-sm:absolute max-sm:right-0 max-sm:-top-14 flex items-center gap-1 transition-colors duration-300 ${isDarkMode ? "text-neutral-300" : "text-gray-700"}`}
+              className={`flex items-center gap-4 transition-all duration-300 ${isDarkMode ? "text-neutral-300" : "text-gray-700"}`}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.25 }}
             >
-              <a href="https://github.com/parthakk07" target="_blank" rel="me noopener noreferrer" className="hover:text-blue-500 transition-colors" title="GitHub">
+              <a href="https://github.com/parthakk07" target="_blank" rel="me noopener noreferrer" className="hover:text-emerald-500 transition-colors" title="GitHub">
                 <Github size={20} />
               </a>
-              <a href="https://x.com/Parthak32315" target="_blank" rel="me noopener noreferrer" className="hover:text-blue-500 transition-colors" title="X (Twitter)">
+              <a href="https://x.com/Parthak32315" target="_blank" rel="me noopener noreferrer" className="hover:text-emerald-500 transition-colors" title="X (Twitter)">
                 <Twitter size={18} />
               </a>
-              <button onClick={copyEmailToClipboard} className="hover:text-blue-500 transition-colors cursor-pointer relative" title="Copy Email (parthak516@gmail.com)">
+              <button onClick={copyEmailToClipboard} className="hover:text-emerald-500 transition-colors cursor-pointer relative" title="Copy Email (parthak516@gmail.com)">
                 <Link2 size={20} />
                 {isCopied && (
-                  <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] py-1 px-2 rounded font-sans tracking-normal whitespace-nowrap">
+                  <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[10px] py-1 px-2 rounded font-sans tracking-normal whitespace-nowrap">
                     email copied!
                   </span>
                 )}
               </button>
-              <a href="https://www.linkedin.com/in/parthak-kumar/" target="_blank" rel="me noopener noreferrer" className="hover:text-blue-500 transition-colors" title="LinkedIn">
+              <a href="https://www.linkedin.com/in/parthak-kumar/" target="_blank" rel="me noopener noreferrer" className="hover:text-emerald-500 transition-colors" title="LinkedIn">
                 <Linkedin size={20} />
               </a>
             </motion.div>
