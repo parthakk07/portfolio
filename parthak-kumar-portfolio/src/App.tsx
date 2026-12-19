@@ -10,17 +10,16 @@ import {
   Moon,
   Sun,
   ChevronUp,
+  ArrowUpRight,
 } from "lucide-react";
 
 // Image Imports
-import darkBanner from "./assets/images/regenerated_image_1780961436854.png";
-import lightBanner from "./assets/images/user_volcano_banner_1780960794028.png";
-import backupLightBanner from "./assets/images/regenerated_image_1780961340822.jpg";
 import profileAvatar from "./assets/images/user_avatar_1780960461329.png";
 import headerPortrait from "./assets/images/header-portrait.png";
 import animePortrait from "./assets/images/anime.jpeg";
 import spideyPortrait from "./assets/images/third-crop.jpeg";
-import cursorCloud from "./assets/images/cursor-cloud.png";
+import Waguri from "./components/Waguri";
+import AsciiHands from "./components/AsciiHands";
 
 const PixelGlobe = lazy(() => import("./components/PixelGlobe"));
 
@@ -33,9 +32,6 @@ export default function App() {
   const [navCompact, setNavCompact] = useState<boolean>(false);
   const [isCopied, setIsCopied] = useState<boolean>(false);
   
-  // Safe Light Banner state with graceful fallback
-  const [lightBannerSrc, setLightBannerSrc] = useState<string>(lightBanner);
-
   const headerFaces = [headerPortrait, animePortrait, spideyPortrait];
   const [headerFace, setHeaderFace] = useState(0);
 
@@ -65,37 +61,6 @@ export default function App() {
     }
     setIsPlaying(!isPlaying);
   };
-
-  // Cloud cursor follower
-  const cloudRef = useRef<HTMLDivElement>(null);
-  const mousePos = useRef({ x: 0, y: 0 });
-  const cloudPos = useRef({ x: 0, y: 0 });
-  const rafRef = useRef<number>(0);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      mousePos.current = { x: e.clientX, y: e.clientY };
-    };
-
-    const animate = () => {
-      cloudPos.current.x += (mousePos.current.x - cloudPos.current.x) * 0.02;
-      cloudPos.current.y += (mousePos.current.y - cloudPos.current.y) * 0.02;
-
-      if (cloudRef.current) {
-        cloudRef.current.style.transform = `translate3d(${cloudPos.current.x - 30}px, ${cloudPos.current.y - 20}px, 0)`;
-      }
-
-      rafRef.current = requestAnimationFrame(animate);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    rafRef.current = requestAnimationFrame(animate);
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      cancelAnimationFrame(rafRef.current);
-    };
-  }, []);
 
   // Scroll-top button + compact capsule nav after you leave the top
   useEffect(() => {
@@ -154,12 +119,7 @@ export default function App() {
 
   return (
     <div id="home" className={`relative min-h-screen font-sans transition-colors duration-500 selection:bg-neutral-800 selection:text-white ${isDarkMode ? "bg-black text-white" : "bg-gray-50 text-black"}`}>
-      <div
-        ref={cloudRef}
-        className="pointer-events-none fixed left-0 top-0 z-50"
-      >
-        <img src={cursorCloud} alt="" className="w-20 sm:w-24" />
-      </div>
+      <Waguri />
       {/* HEADER: full bar at top, himxnshu capsule after scroll */}
       <header
         id="site-header"
@@ -175,10 +135,10 @@ export default function App() {
           id="nav-container"
           className={`mx-auto flex items-center justify-between will-change-[height,margin,border-radius,background-color] transition-[height,margin,padding,border-radius,background-color,box-shadow,max-width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             navCompact
-              ? `max-w-4xl w-[calc(100%-2rem)] sm:w-full mt-3 mb-2 h-12 rounded-full px-5 backdrop-blur-xl ${
-                  isDarkMode ? "bg-black/45" : "bg-white/50"
+              ? `max-w-4xl w-[calc(100%-2rem)] sm:w-full mt-3 mb-2 h-12 rounded-full px-3 sm:px-5 backdrop-blur-xl ${
+                  isDarkMode ? "bg-black/80" : "bg-white/85"
                 }`
-              : "max-w-4xl px-4 sm:px-6 h-20 rounded-none bg-transparent"
+              : "max-w-4xl px-5 sm:px-6 h-16 sm:h-20 rounded-none bg-transparent"
           }`}
         >
           <div className="relative flex items-center">
@@ -187,14 +147,14 @@ export default function App() {
               className={`font-serif cursor-pointer transition-all duration-500 ease-out ${
                 navCompact
                   ? "text-base sm:text-lg font-normal tracking-tight hover:opacity-80"
-                  : "text-base sm:text-xl font-normal tracking-normal uppercase hover:opacity-80 translate-y-[5px]"
+                  : "text-lg sm:text-2xl font-normal tracking-normal uppercase hover:opacity-80"
               }`}
             >
               PARTHAK
             </button>
           </div>
 
-          <nav className={`flex items-center font-serif text-xs sm:text-sm tracking-normal lowercase ${navCompact ? "gap-2 sm:gap-4 md:gap-5" : "gap-3 sm:gap-5 md:gap-6 translate-y-[5px]"}`}>
+          <nav className={`flex items-center font-serif text-[15px] sm:text-lg tracking-normal lowercase ${navCompact ? "gap-2 sm:gap-4 md:gap-5" : "gap-3 sm:gap-5 md:gap-7"}`}>
             {(["home", "skills", "projects", "contact"] as const).map((id) => (
               <button
                 key={id}
@@ -205,7 +165,7 @@ export default function App() {
                     : "hover:opacity-70"
                 }`}
               >
-                {id === "contact" ? "connect" : id === "home" ? "Home" : id}
+                {id === "contact" ? "connect" : id}
               </button>
             ))}
             <button
@@ -222,31 +182,19 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <div className="h-20" aria-hidden />
+      <div className="h-16 sm:h-20" aria-hidden />
 
       {/* MAIN CONTAINER */}
-      <main className="max-w-4xl mx-auto px-6 py-10">
+      <main className="max-w-4xl mx-auto px-5 sm:px-6 pt-4 sm:pt-6 pb-6">
         
         {/* BANNER SECTION */}
-        <section id="hero-banner" className="relative w-full rounded-2xl overflow-visible aspect-[21/9] md:aspect-[16/6] bg-neutral-900 shadow-2xl">
-          <div className="absolute inset-0 rounded-2xl overflow-hidden">
-            <video
-              className="absolute inset-0 w-full h-full object-cover"
-              src="/header.mp4"
-              poster={isDarkMode ? darkBanner : lightBannerSrc}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-            />
-            <div className="absolute inset-0 bg-black/15 pointer-events-none" />
-          </div>
-          <div className="absolute -bottom-16 left-2 md:left-4">
+        <section id="hero-banner" className="relative w-full aspect-[21/9] md:aspect-[16/6]">
+          <AsciiHands />
+          <div className="absolute -bottom-12 sm:-bottom-14 left-3 sm:left-5">
             <button
               type="button"
               onClick={cycleHeaderFace}
-              className={`w-32 h-32 md:w-36 md:h-36 rounded-full overflow-hidden p-1 shadow-xl transition-colors duration-300 cursor-pointer ${isDarkMode ? "bg-black" : "bg-gray-50"}`}
+              className={`size-24 sm:size-32 rounded-full overflow-hidden p-1 shadow-md transition-colors duration-300 cursor-pointer ${isDarkMode ? "bg-black" : "bg-gray-50"}`}
               title="click to swap the photo"
             >
               <img
@@ -259,10 +207,10 @@ export default function App() {
         </section>
 
         {/* PROFILE INTRO SECTION */}
-        <section className="mt-20 pt-4">
+        <section className="relative mt-16 sm:mt-20">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
             <motion.h1 
-              className="font-serif text-3xl md:text-4xl lg:text-5xl tracking-tight font-normal leading-none text-white dark:text-white"
+              className="font-serif text-[40px] sm:text-[52px] tracking-tight font-normal leading-none"
               style={{ color: isDarkMode ? "#ffffff" : "#111827" }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -273,64 +221,49 @@ export default function App() {
             
             {/* Social Icons in line with name */}
             <motion.div 
-              className={`flex items-center gap-4 transition-all duration-300 ${isDarkMode ? "text-neutral-300" : "text-gray-700"}`}
+              className={`profile-links max-sm:absolute max-sm:right-0 max-sm:-top-14 flex items-center gap-1 transition-colors duration-300 ${isDarkMode ? "text-neutral-300" : "text-gray-700"}`}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.25 }}
             >
-              <a href="https://github.com/parthakk07" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-500 transition-colors" title="GitHub">
+              <a href="https://github.com/parthakk07" target="_blank" rel="me noopener noreferrer" className="hover:text-blue-500 transition-colors" title="GitHub">
                 <Github size={20} />
               </a>
-              <a href="https://x.com/Parthak32315" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-500 transition-colors" title="X (Twitter)">
+              <a href="https://x.com/Parthak32315" target="_blank" rel="me noopener noreferrer" className="hover:text-blue-500 transition-colors" title="X (Twitter)">
                 <Twitter size={18} />
               </a>
-              <button onClick={copyEmailToClipboard} className="hover:text-emerald-500 transition-colors cursor-pointer relative" title="Copy Email (parthak516@gmail.com)">
+              <button onClick={copyEmailToClipboard} className="hover:text-blue-500 transition-colors cursor-pointer relative" title="Copy Email (parthak516@gmail.com)">
                 <Link2 size={20} />
                 {isCopied && (
-                  <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[10px] py-1 px-2 rounded font-sans tracking-normal whitespace-nowrap">
+                  <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] py-1 px-2 rounded font-sans tracking-normal whitespace-nowrap">
                     email copied!
                   </span>
                 )}
               </button>
-              <a href="https://www.linkedin.com/in/parthak-kumar/" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-500 transition-colors" title="LinkedIn">
+              <a href="https://www.linkedin.com/in/parthak-kumar/" target="_blank" rel="me noopener noreferrer" className="hover:text-blue-500 transition-colors" title="LinkedIn">
                 <Linkedin size={20} />
               </a>
             </motion.div>
           </div>
 
-          <p className={`font-serif text-sm sm:text-base leading-snug ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>
-            Parthak Kumar is a BTech student in Computer Science and Engineering (AI) at Maharaja Agrasen Institute of Technology, 2025–2029. This page is his portfolio.{" "}
-            <a href="https://github.com/parthakk07" rel="me noopener noreferrer" target="_blank" className="underline underline-offset-2 hover:text-emerald-500">GitHub</a>
-            {", "}
-            <a href="https://www.linkedin.com/in/parthak-kumar/" rel="me noopener noreferrer" target="_blank" className="underline underline-offset-2 hover:text-emerald-500">LinkedIn</a>
-            {", and "}
-            <a href="https://x.com/Parthak32315" rel="me noopener noreferrer" target="_blank" className="underline underline-offset-2 hover:text-emerald-500">X</a>
-            .
-          </p>
-
           <motion.p 
-            className={`mt-2 font-serif text-md md:text-lg leading-snug ${isDarkMode ? "text-neutral-300" : "text-gray-700"}`}
-            style={{ fontStyle: "italic" }}
+            className={`intro max-w-[70ch] leading-relaxed text-base sm:text-[17px] ${isDarkMode ? "text-neutral-300" : "text-gray-700"}`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15 }}
           >
-            I'm a first-year BTech student passionate about Machine Learning, Python, and full-stack development. 
-            I enjoy turning ideas into products, experimenting with APIs, and building projects that automate boring tasks
+            I'm a BTech student studying Computer Science and Engineering (AI) at Maharaja Agrasen Institute of Technology. I work with Python, machine learning, and full-stack tools to build apps and automate boring tasks.
           </motion.p>
         </section>
 
         {/* STACK SECTION — jagritgumber-style marquees */}
-        <section id="skills" className="mt-8 pt-6 border-t border-neutral-800/80">
+        <section id="skills" className="portfolio-section">
           <h2 className="font-serif text-[28px] sm:text-[34px] tracking-tight font-normal">
             Technologies I've worked with
           </h2>
-          <p className={`mt-2 mb-4 text-sm sm:text-[15px] ${isDarkMode ? "text-neutral-500" : "text-neutral-500"}`}>
-            These've helped me through the highs and lows of my projects.
-          </p>
 
           <div
-            className="skill-marquee-group flex flex-col overflow-hidden py-2 max-w-full"
+            className="skill-marquee-group flex flex-col gap-2.5 overflow-hidden mt-5 max-w-full"
             style={{
               WebkitMaskImage:
                 "linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)",
@@ -376,23 +309,18 @@ export default function App() {
         </section>
 
         {/* PROJECTS SECTION */}
-        <section id="projects" className="mt-8 pt-6 border-t border-neutral-800/80">
-          <div className="flex items-end justify-between gap-4 mb-8">
-            <div>
-              <h2 className="font-serif text-[28px] sm:text-[34px] tracking-tight font-normal">
-                Some Cool Projects
-              </h2>
-              <p className={`mt-2 text-sm sm:text-[15px] ${isDarkMode ? "text-neutral-500" : "text-neutral-500"}`}>
-                I've more cool things in store these are just a few
-              </p>
-            </div>
+        <section id="projects" className="portfolio-section">
+          <div className="flex items-center justify-between gap-3 mb-2">
+            <h2 className="font-serif text-[28px] sm:text-[34px] tracking-tight font-normal">
+              Selected projects
+            </h2>
             <a
               href="https://github.com/parthakk07"
               target="_blank"
               rel="noopener noreferrer"
-              className={`text-sm shrink-0 hover:opacity-80 ${isDarkMode ? "text-neutral-400" : "text-neutral-500"}`}
+              className="detail shrink-0 hover:underline"
             >
-              View more →
+              GitHub ↗
             </a>
           </div>
 
@@ -400,17 +328,17 @@ export default function App() {
             {[
               {
                 title: "Delhi Next-Day AQI",
-                description: "Next-day PM2.5 class from Delhi air and weather.",
+                description: "Predicts Delhi's PM2.5 category for tomorrow using air quality and weather data.",
                 href: "https://github.com/parthakk07/delhi-aqi-classifier",
               },
               {
                 title: "Employee Churn Prediction",
-                description: "Flags employees likely to leave from HR features.",
+                description: "Uses HR data to predict which employees are likely to leave.",
                 href: "https://github.com/parthakk07/employee-churn-prediction",
               },
               {
                 title: "YouTube Summarizer",
-                description: "Transcript + Gemini summary from a YouTube URL.",
+                description: "Turns a YouTube link into a transcript and a Gemini summary.",
                 href: "https://github.com/parthakk07/YouTube-Video-Summarizer",
               },
             ].map((project) => (
@@ -419,23 +347,23 @@ export default function App() {
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-4 py-3 hover:opacity-80 transition-opacity"
+                className="group flex items-center justify-between gap-4 py-4"
               >
-                <div className="min-w-0 flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-3">
-                  <h3 className="font-serif text-lg sm:text-xl tracking-tight shrink-0">{project.title}</h3>
-                  <p className={`text-sm truncate ${isDarkMode ? "text-neutral-500" : "text-neutral-500"}`}>
+                <div className="min-w-0 flex flex-col gap-1">
+                  <h3 className="font-serif text-[22px] sm:text-2xl tracking-tight group-hover:text-blue-500 transition-colors">{project.title}</h3>
+                  <p className="detail">
                     {project.description}
                   </p>
                 </div>
-                <span className="shrink-0 text-sm text-teal-400">View More →</span>
+                <ArrowUpRight aria-hidden size={18} className="shrink-0 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             ))}
           </div>
         </section>
 
         {/* EDUCATION SECTION */}
-        <section id="education" className="mt-12 pt-6 border-t border-neutral-800/80">
-          <h2 className="font-serif text-2xl tracking-tight font-normal uppercase">education</h2>
+        <section id="education" className="portfolio-section">
+          <h2 className="font-serif text-[28px] sm:text-[34px] tracking-tight font-normal">Education</h2>
 
           <div className="flex flex-col gap-5 mt-6">
             
@@ -447,10 +375,10 @@ export default function App() {
               transition={{ duration: 0.5 }}
             >
               <div className="flex-1">
-                <h3 className={`font-serif text-lg font-medium transition-colors ${isDarkMode ? "text-white group-hover:text-emerald-400" : "text-black group-hover:text-emerald-600"}`}>
+                <h3 className={`font-serif text-[22px] sm:text-2xl font-normal transition-colors ${isDarkMode ? "text-white group-hover:text-blue-400" : "text-black group-hover:text-blue-600"}`}>
                   Maharaja Agrasen Institute Of Technology (MAIT)
                 </h3>
-                <p className={`font-serif mt-1 text-sm ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>
+                <p className="detail mt-1">
                   Bachelor of Technology in Computer Science and Engineering - AI
                 </p>
               </div>
@@ -469,10 +397,10 @@ export default function App() {
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               <div className="flex-1">
-                <h3 className={`font-serif text-lg font-medium transition-colors ${isDarkMode ? "text-white group-hover:text-emerald-400" : "text-black group-hover:text-emerald-600"}`}>
+                <h3 className={`font-serif text-[22px] sm:text-2xl font-normal transition-colors ${isDarkMode ? "text-white group-hover:text-blue-400" : "text-black group-hover:text-blue-600"}`}>
                   Kendriya Vidyalaya
                 </h3>
-                <p className={`font-serif mt-1 text-sm ${isDarkMode ? "text-neutral-400" : "text-neutral-600"}`}>
+                <p className="detail mt-1">
                   Higher Secondary Education
                 </p>
               </div>
@@ -487,21 +415,21 @@ export default function App() {
         </section>
 
         {/* ABOUT ME SECTION */}
-        <section id="about" className="mt-12 pt-6 border-t border-neutral-800/80">
-          <h2 className="font-serif text-2xl tracking-tight font-normal uppercase text-left">about me</h2>
-          <p className={`mt-3 font-serif text-base sm:text-lg leading-snug text-left ${isDarkMode ? "text-neutral-300" : "text-gray-700"}`}>
-            I'm a first-year BTech student passionate about AI, Machine Learning, and software development. I enjoy building automation tools, experimenting with APIs, and creating projects that make everyday tasks simpler. Currently exploring LLMs, cloud technologies, and full-stack development while continuously learning and sharing my journey.
+        <section id="about" className="portfolio-section">
+          <h2 className="font-serif text-[28px] sm:text-[34px] tracking-tight font-normal text-left">About me</h2>
+          <p className={`mt-3 intro max-w-[70ch] leading-relaxed text-base sm:text-[17px] ${isDarkMode ? "text-neutral-300" : "text-gray-700"}`}>
+            I like experimenting with APIs and building tools that make everyday tasks simpler. Right now I'm exploring large language models and cloud technologies, and sharing what I learn along the way.
           </p>
         </section>
 
         {/* CONTACT / FOOTER SECTION */}
-        <section id="contact" className="mt-12 pt-6 pb-10 border-t border-neutral-800/80">
+        <section id="contact" className="portfolio-section pb-6">
           <div className="flex items-center justify-between gap-6">
             <div className="flex flex-col gap-2 min-w-0">
-              <h3 className="font-serif text-lg text-neutral-400">Let's connect & get in touch!</h3>
-              <p className="font-serif text-xl tracking-tight dark:text-neutral-500 text-gray-500 font-normal">Find me on these platforms</p>
+              <h3 className="font-serif text-[28px] sm:text-[34px] tracking-tight">Let's connect</h3>
+              <p className="detail">Find me on these platforms</p>
             </div>
-            <div className="relative w-32 h-32 md:w-36 md:h-36 shrink-0">
+            <div className="relative size-24 sm:size-32 shrink-0">
               <Suspense
                 fallback={
                   <img
@@ -516,7 +444,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 mt-6 font-serif text-xs tracking-normal lowercase">
+          <div className="flex flex-wrap items-center gap-5 mt-2 font-serif text-lg tracking-normal lowercase">
             <a 
               href="https://github.com/parthakk07" 
               target="_blank" 
@@ -559,7 +487,7 @@ export default function App() {
             </span>
           </div>
 
-          <div className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-950 dark:border-neutral-950/20 pt-8 text-neutral-600 text-xs font-mono">
+          <div className="detail mt-10 pt-4">
             <p>© 2026 Parthak.</p>
           </div>
         </section>
@@ -571,7 +499,7 @@ export default function App() {
         {showScrollTop && (
           <motion.button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className={`fixed bottom-8 right-6 p-3 rounded-full shadow-lg cursor-pointer ${isDarkMode ? "bg-neutral-900 text-white border border-neutral-800 hover:bg-neutral-800" : "bg-white text-black border border-gray-200 hover:bg-gray-100"}`}
+            className={`max-lg:hidden fixed bottom-8 right-6 p-3 rounded-full shadow-lg cursor-pointer ${isDarkMode ? "bg-neutral-900 text-white border border-neutral-800 hover:bg-neutral-800" : "bg-white text-black border border-gray-200 hover:bg-gray-100"}`}
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.5 }}
@@ -665,10 +593,11 @@ function SkillMarquee({
       {loop.map((skill, i) => (
         <span
           key={`${skill.name}-${i}`}
-          className={`inline-flex items-center justify-center gap-2 px-4 py-2 text-sm whitespace-nowrap border ${
+          aria-hidden={i >= items.length}
+          className={`inline-flex items-center justify-center gap-2 px-3.5 py-2 mr-2.5 rounded-lg text-sm whitespace-nowrap border ${
             isDarkMode
-              ? "border-white/10 text-neutral-200 bg-black"
-              : "border-neutral-300 text-neutral-800 bg-white"
+              ? "border-white/10 text-neutral-200 bg-white/[.035]"
+              : "border-neutral-200 text-neutral-800 bg-white"
           }`}
         >
           <SkillIcon name={skill.icon} />
